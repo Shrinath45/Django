@@ -1,0 +1,52 @@
+Pillow - pillow is the python package that is used to manipulate the images.
+
+Virtual Environment:- It is used to keep our packages in isolated or separate space. so that packages that installed do not conflict.
+
+
+
+                Important Commands
+
+For Running Development Server:
+
+            python manage.py runserver
+
+For Creating a New App:
+
+            python manage.py startapp app_name
+
+For Creating a Super User:
+
+            python manage.py createsuperuser
+
+For changing the Password:
+
+            python manage.py changepassword user_name
+
+For Creating Tables:
+
+            python manage.py makemigrations
+
+
+What is Package?
+Ans: A package is basically a folder that contains collection of modules.
+
+What is Module?
+Ans: Module are nothing but python files that defines functions, classes, and variables.
+
+
+
+
+Q. How Django Works?
+A. Django follows MVT Software Design Pattern 
+
+    Model View and Template
+
+        Template (Client Side) <-> View <-> Model <-> Database
+
+    View :- It is a basically a bridge which connects the Template (Client Side) and Model (Server Side) and it does not allow to access the Database.
+            A View in Django is a Python function or class that receives an HTTP request, processes the request, interacts with the Model (and therefore the database when needed), and returns an HTTP response, usually by rendering a Template.
+    
+ 
+ Whenever the user request then it goes to the urls.py then it will exist or not
+
+ 
