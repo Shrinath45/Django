@@ -50,3 +50,46 @@ A. Django follows MVT Software Design Pattern
  Whenever the user request then it goes to the urls.py then it will exist or not
 
  
+ File Manage.py:
+        It is the main production file and It is the root level file.
+
+
+File sqlite3:
+        this is the default database file which is install using the django by default.
+
+
+chaiaurDjango:
+        It is the Project folder
+
+settings.py:
+            It is file which contains all the configuration of the Django.
+
+urls.py:
+        It contais all the routing points. and there is admin route comes by default
+
+
+
+
+                        Django Flow Structure
+
+
+                Request =>
+
+        USER => BROWSER => DJANGO =>  URL RESOLVER  => Urls.py  => Views.py  => Models.py  => Database
+
+                       <= Response                              <=   Response
+
+
+TEMPLATES in Django:
+                
+
+Command to Start App:  python manage.py startapp
+
+Step 1: Is to make sure that we got the new app 
+
+Jinga:
+
+
+
+                        How to Add Tailwind in Django
+
