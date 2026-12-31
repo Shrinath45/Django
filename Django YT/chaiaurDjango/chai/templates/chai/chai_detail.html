@@ -1,0 +1,112 @@
+```django
+{% extends "layout.html" %}
+
+{% block title %}
+{{ chai.name }} - Chai Details
+{% endblock %}
+
+{% block content %}
+
+<div class="min-h-screen bg-gray-50 py-12 px-5">
+
+    <div class="max-w-6xl mx-auto">
+
+        <!-- Back Button -->
+        <a href="{% url 'all_home' %}"
+           class="inline-flex items-center gap-2 text-green-700 hover:text-green-900 font-semibold mb-8 transition">
+            <span>←</span> Back to Chai Collection
+        </a>
+
+        <!-- Product Card -->
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100">
+
+            <div class="grid grid-cols-1 md:grid-cols-2">
+
+                <!-- Chai Image -->
+                <div class="relative bg-gray-100 overflow-hidden">
+
+                    <img
+                        src="{{ chai.image.url }}"
+                        alt="{{ chai.name }}"
+                        class="w-full h-80 md:h-full min-h-[400px] object-cover hover:scale-105 transition-transform duration-700"
+                    >
+
+                    <!-- Category Badge -->
+                    <span class="absolute top-6 left-6 bg-green-600 text-white text-sm font-semibold px-5 py-2 rounded-full shadow-lg">
+                        {{ chai.type }}
+                    </span>
+
+                </div>
+
+                <!-- Chai Information -->
+                <div class="p-8 md:p-12 flex flex-col justify-center">
+
+                    <span class="text-green-600 uppercase tracking-widest text-sm font-bold mb-3">
+                        Our Special Collection
+                    </span>
+
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight">
+                        {{ chai.name }}
+                    </h1>
+
+                    <div class="w-20 h-1 bg-green-500 rounded-full my-6"></div>
+
+                    <h2 class="text-lg font-bold text-gray-800 mb-3">
+                        About This Chai
+                    </h2>
+
+                    <p class="text-gray-600 text-base leading-8">
+                        {{ chai.description }}
+                    </p>
+
+                    <!-- Product Information -->
+                    <div class="mt-8 p-5 bg-green-50 rounded-2xl border border-green-100">
+
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600 font-medium">
+                                Chai Type
+                            </span>
+
+                            <span class="text-green-700 font-bold">
+                                {{ chai.type }}
+                            </span>
+                        </div>
+
+                        <div class="border-t border-green-200 my-4"></div>
+
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600 font-medium">
+                                Product ID
+                            </span>
+
+                            <span class="text-gray-800 font-bold">
+                                #{{ chai.id }}
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <!-- Action Button -->
+                    <a href="{% url 'all_home' %}"
+                       class="mt-8 block text-center bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+                        Explore More Chai →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Bottom Message -->
+        <div class="text-center mt-10">
+            <p class="text-gray-500 text-sm">
+                ☕ Made with love. Enjoy every sip!
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

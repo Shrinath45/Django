@@ -1,8 +1,86 @@
 {% extends "layout.html" %}
+
 {% block title %}
-Chai page 
+Chai Collection
 {% endblock %}
 
 {% block content %}
-All Chai
+
+<div class="max-w-7xl mx-auto px-5 py-12">
+
+    <!-- Heading -->
+    <div class="text-center mb-12">
+        <h1 class="text-4xl font-extrabold text-gray-800">
+            Explore Our Chai Collection ☕
+        </h1>
+        <p class="text-gray-500 mt-3">
+            Discover your favourite chai and enjoy every sip.
+        </p>
+        <div class="w-24 h-1 bg-green-500 mx-auto mt-5 rounded-full"></div>
+    </div>
+
+    <!-- Chai Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+        {% for chai in chais %}
+
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+
+            <!-- Image -->
+            <div class="overflow-hidden">
+                <img
+                    class="w-full h-60 object-cover group-hover:scale-110 transition-transform duration-500"
+                    src="{{ chai.image.url }}"
+                    alt="{{ chai.name }}"
+                >
+            </div>
+
+            <!-- Details -->
+            <div class="p-5">
+
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-xs font-semibold bg-green-100 text-green-700 px-3 py-1 rounded-full">
+                        {{ chai.type }}
+                    </span>
+
+                    <span class="text-xs text-gray-400">
+                        ID: #{{ chai.id }}
+                    </span>
+                </div>
+
+                <h2 class="text-xl font-bold text-gray-800 group-hover:text-green-600 transition">
+                    {{ chai.name }}
+                </h2>
+
+                <p class=" font-bold text-black-800 group-hover:text-green-600 transition">
+                    {{ chai.description }}
+                </p>
+
+                <div class="mt-5">
+                    <a href="{% url 'chai_detail' chai.id %}"
+                       class="block text-center bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-xl transition duration-300">
+                        {{chai.type}} - {{chai.id}}
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-span-full text-center py-16">
+            <h2 class="text-2xl font-bold text-gray-700">
+                No Chai Available!
+            </h2>
+            <p class="text-gray-500 mt-2">
+                Please check back later.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+</div>
+
 {% endblock %}
